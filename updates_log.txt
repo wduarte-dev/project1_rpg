@@ -21,3 +21,7 @@ This enemy movement is random and move independent of the player actions (1 seco
 20/jul/2026
 - Minor refactorations
 - Added a Smart Enemy that follows the player by x and y position.
+
+25/jul/2026
+- Added a better obstacle generation in chests
+- Improved score in game over and footer text

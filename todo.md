@@ -1,11 +1,11 @@
-- [ ] O rpg gerará um mapa de forma aleatória via terminal com rich
+- [ ] o rpg gerará um mapa de forma aleatória via terminal com rich
 
-- [ ] o player se movimenta no mapa
+- [x] o player se movimenta no mapa
 
-- [ ] será gerado x monstros a cada mapa que perseguirão o jogador
+- [x] serão gerados x monstros a cada mapa que perseguirão o jogador
 
-- [ ] no mapa terá vários baús e apenas um deles possui a chave pro proximo level
+- [x] no mapa terá vários baús e apenas um deles possui a chave pro proximo level
 
-- [ ] se o jogador e o inimigo ficarem exatamente na mesma posição, uma luta começa
+- [x] se o jogador e o inimigo ficarem exatamente na mesma posição, uma luta começa ou o player morre
 
-- [ ] se o jogador chegar na porta trancada com a chave ele avança de level
+- [x] se o jogador chegar na porta trancada com a chave ele avança de level

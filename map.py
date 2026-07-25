@@ -1,4 +1,4 @@
-from random import randint, choice, choices
+from random import randint, choice, choices, sample
 from rich import print
 from os import system, name
 from dataclasses import dataclass, field
@@ -16,6 +16,7 @@ class Map:
     chests_generations_coordinates : list = field(default_factory=lambda:['Not generated'], init=False) 
     map_matrix : list = field(default_factory=lambda:['Not generated'], init=False)
     level : int = field(default=0, init=False)
+    number_of_chests_opened : int = field(default=0, init=False)
     generate_next_level : bool = field(default=False, init=False)
     grass_coordinates : list = field(default_factory=lambda:['Not generated'], init=False)
     game_over_state : bool = field(default=False, init=False)
@@ -59,7 +60,11 @@ class Map:
         ## end
         self.map_matrix[old_y][old_x] = '[blue].[/]'
         if [player_obj.x_pos, player_obj.y_pos] == self.chest_with_key_coordinates:
+            self.number_of_chests_opened += 1
             player_obj.has_key = True
+        elif [player_obj.x_pos, player_obj.y_pos] in self.chests_generations_coordinates:
+            self.chests_generations_coordinates.remove([player_obj.x_pos, player_obj.y_pos])
+            self.number_of_chests_opened += 1
         self.map_matrix[player_obj.y_pos][player_obj.x_pos] = '[blue]P[/]'
 
     def draw_enemy(self, list_of_enemies, player_obj):
@@ -132,13 +137,13 @@ class Map:
         for chest_coordinates in self.chests_generations_coordinates:
             x_chest, y_chest = chest_coordinates[0], chest_coordinates[1]
             neighbors_xy = [
-                (-1, -1),(0, -1),(1, -1),
-                (-1,  0),        (1,  0),
-                (-1,  1),(0,  1),(1,  1)
+                (-1, -2),(0, -2),(1, -2),
+       (-2, -1),(-1, -1),(0, -1),(1, -1),(2, -1),
+       (-2,  0),(-1,  0),        (1,  0),(2,  0),
+       (-2,  1),(-1,  1),(0,  1),(1,  1),(2,  1),
+                (-1,  2),(0,  2),(1,  2),
             ]
-            entries = [neighbors_xy[1], neighbors_xy[3], neighbors_xy[4], neighbors_xy[6]]
-            chest_entry = choice(entries)
-            neighbors_xy.remove(chest_entry)
+            neighbors_xy = sample(neighbors_xy, 12)
             for dx, dy in neighbors_xy:
                 x_obstacle, y_obstacle = x_chest + dx, y_chest + dy
                 try:
@@ -210,7 +215,8 @@ class Map:
             self.generate_next_level = True
 
     def footer_text(self):
-        print(f'LEVEL {self.level}' + '    '*self.x_len + '\n' + '    '*self.x_len)
+        print(f'LEVEL {self.level}' + '    '*self.x_len)
+        print(f'CHESTS OPENED {self.number_of_chests_opened}' + '    '*self.x_len + '\n' + '    '*self.x_len)
 
     def renderize(self):
         p1 = Player(0, 0)
@@ -250,7 +256,7 @@ class Map:
             time.sleep(0.10)
             clear_terminal(1)
         time.sleep(2)
-        print(f'SCORE: {self.level}')
+        print(f'SCORE: {10 * self.level + 5 * self.number_of_chests_opened}')
         time.sleep(2)
         input('Press ENTER to EXIT.')
         exit()
