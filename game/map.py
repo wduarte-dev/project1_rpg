@@ -35,10 +35,9 @@ class Map:
     def generate(self, player_obj, enemies_obj):
         print('[yellow]Loading...[/]')
         player_obj.reset_stats_and_pos(self.x_len, self.y_len) 
-        enemies_obj = self.enemy_generation()
         while True:
             self.map_matrix = [['.' for _ in range(self.x_len)] for _ in range(self.y_len)]
-            self.map_matrix[0][-1] = 'D'
+            self.map_matrix[0][-1] = 'D '
             self.chest_generation()
             if self.is_map_solvable(player_obj):
                 self.generate_grass()
