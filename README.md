@@ -1,110 +1,122 @@
-# Sobre o jogo (PT-BR):
-Um Dungeon Crawler em tempo real para terminal, desenvolvido puramente em Python. O projeto tem como objetivo principal explorar e sobretudo aprender a geração procedural de matrizes, lógica de Pathfinding (Flood Fill) para garantir mapas sempre solucionáveis e atualização constante do estado das entidades (Player e IAs de Inimigos) no terminal puro.
+<p align="center">
+  <strong>English</strong> | <a href="./README.pt-br.md">Português (Brasil)</a>
+</p>
+
+---
+
+# About the Game:
+A real-time terminal Dungeon Crawler written in pure Python. The main objective of this project is to explore and learn procedural matrix generation, Pathfinding logic (Flood Fill) to guarantee always-solvable maps, and real-time state updates for entities (Player and Enemy AIs) directly in the raw terminal.
 
 <img width="689" height="490" alt="Image" src="https://github.com/user-attachments/assets/8df520b2-3e17-476b-852f-14ead3bc4c95" />
 
-## Destaques e Mecânicas
-### 🗺️ Geração Procedural de Mapas: 
-Dimensões, obstáculos / hashes "#" e espaços vazios "." com design de vegetação "," gerados dinamicamente a cada nível;
-### 🧠 Pathfinding e Validação de Solvabilidade (BFS): 
-Garante via algoritmo Flood Fill (função: is_map_solvable()) que nenhum mapa gerado seja impossível de resolver pelo jogador;
-### 🕹️ Tempo Real no Terminal: 
-Sistema de input não-bloqueante, isto é, o usuário não necessitará apertar ENTER a cada comando de movimentação. Possui suporte multiplataforma via select no Linux e msvcrt no Windows que permite também que as entidades possam agir de forma independente, configurado por padrão para a cada 1 segundo.
-### 🤖 IAs de Inimigos Dinâmicas: 
-DrunkEnemy: Movimentação errática/aleatória.
+## Highlights & Mechanics
+### 🗺️ Procedural Map Generation: 
+Dimensions, obstacles / hashes "#", and empty spaces "." with vegetation design "," are dynamically generated at each level.
+
+### 🧠 Pathfinding & Solvability Check (BFS): 
+Guarantees via Flood Fill algorithm (`is_map_solvable()` function) that no generated map is impossible for the player to complete.
+
+### 🕹️ Real-Time Terminal Execution: 
+Non-blocking input system, meaning the user does not need to press ENTER after every movement command. Features cross-platform support via `select` on Linux and `msvcrt` on Windows, allowing entities to act independently (configured by default to update every 1 second).
+
+### 🤖 Dynamic Enemy AIs: 
+`DrunkEnemy`: Erratic / random movement.
 
 <img width="689" height="490" alt="Image" src="https://github.com/user-attachments/assets/a3b79532-6a16-4394-a5d9-bf9cb2338a67" />
 
-SmartEnemy: Perseguição calculada com base na posição do player. 
+`SmartEnemy`: Calculated pathfinding pursuit based on the player's position.
 
 <img width="689" height="490" alt="Image" src="https://github.com/user-attachments/assets/cf711372-737d-4115-8411-74c1f0e89386" />
 
-### 🔑 Sistema de Objetivos: 
-Encontre o baú correto "C" contendo a chave para abrir a porta de saída "D".
-### 🎨 Renderização Zero-Flicker: 
-Uso de códigos de escape ANSI para sobrescrever o buffer do terminal de forma instantânea sem oscilação constante na tela.  
-### 💀 Game Over Personalizado: 
-Animação de colapso do terminal e cálculo de pontuação com base em multiplicadores e nos níveis concluídos e baús abertos.
+### 🔑 Objective System: 
+Find the correct chest "C" containing the key to unlock the exit door "D".
+
+### 🎨 Zero-Flicker Rendering: 
+Uses ANSI escape codes to overwrite the terminal screen buffer instantly without flickering.
+
+### 💀 Custom Game Over Screen: 
+Terminal collapsing animation and score calculation based on multipliers, completed levels, and opened chests.
+
 <br>
 
-# 🕹️ Como Jogar
-## 🎮 Controles
-|TECLA|AÇÃO|
+# 🕹️ How to Play
+## 🎮 Controls
+|KEY|ACTION|
 ---|---
-WASD|	  Mover o Jogador (P)
-E|	      Sair do Jogo
-ENTER|	  Confirmar / Avançar Nível
-
+WASD| Move Player (P)
+E| Exit Game
+ENTER| Confirm / Next Level
 
 <br>
 
-## 🧭 Elementos do Mapa
+## 🧭 Map Symbols
 
-|SÍMBOLO|SIGNIFICADO|
+|SYMBOL|MEANING|
 ---|---
-"<span style="color:blue">P</span>" Player:|         O jogador.
-"<span style="color:red">E</span>" Drunk Enemy:|      Inimigo de movimentação aleatória.  
-"<span style="color:purple">E</span>" Smart Enemy:|   Inimigo com IA de perseguição.  
-"C" Chest:|                 Baú (pode conter a chave).  
-"D" Door:|                  Porta para o próximo nível.  
-"#" Obstacle:|              Parede / Barreira intocável.  
-"." Empty space:|           Espaço vazio.
-"," Grass:|                 Elemento estético de vegetação para os empty spaces. 
-
+"<span style="color:blue">P</span>" Player:| The player character.
+"<span style="color:red">E</span>" Drunk Enemy:| Randomly moving enemy.
+"<span style="color:purple">E</span>" Smart Enemy:| Pursuit AI enemy.
+"C" Chest:| Chest (may contain the key).
+"D" Door:| Exit door to the next level.
+"#" Obstacle:| Impassable wall/barrier.
+"." Empty space:| Walkable ground.
+"," Grass:| Aesthetic vegetation detail on empty spaces.
 
 <br>
 <br>
 
-# 🛠️ Arquitetura e Estrutura Técnica
-O projeto foi construído do zero utilizando os fundamentos de Programação Orientada a Objetos (POO) e Herança / Polimorfismo:
+# 🛠️ Architecture & Technical Structure
+Built from scratch using Object-Oriented Programming (OOP) principles and Inheritance / Polymorphism:
+
 <br>
-├── entity.py ────── # Classe Abstrata base para todas as entidades (ABC)
 
-├── player.py ────── # Lógica, movimentação  estado do Jogador
+```text
+├── entity.py ───────── # Abstract Base Class for all entities (ABC)
+├── player.py ───────── # Player logic, movement, and state
+├── enemy.py ────────── # DrunkEnemy and SmartEnemy implementations
+├── terminal_utils.py ─ # Terminal handling and asynchronous input handling
+└── map.py ──────────── # Main class: matrix generation, procedural logic, and rendering
+```
 
-├── enemy.py ────── # Implementações de DrunkEnemy e SmartEnemy
-
-├── terminal_utils.py ─── # Manipulação de terminal e leitura assíncrona de inputs
-
-└── map.py ──────── # Classe principal: matrizes, proceduralismo e renderização
 <br>
 <br>
-## 🚀 Como Executar
-### Pré-requisitos
 
-- Python 3.10+ instalado.
+## 🚀 How to run
+### Prerequisites
 
-- Biblioteca rich instalada (para formatação de cores e estilo no terminal)
+- Python 3.10+ installed.
 
-### Passos
-- Primeiro, clone o repositório (coloque o nome exato do repositório em "NAME_HERE"):
+- Rich library installed (for colors and formatting in CLI)
+
+### Steps
+- First, clone the repository (replace "NAME_HERE" with your repository name)::
 
 ```git clone https://github.com/wduarte-dev/NAME_HERE```
 
-- Vá até o diretório onde o repositório foi instalado, por exemplo:
+- Navigate to the project directory:
 
 ```cd NAME_HERE/game```
 
-- Instale a dependência necessária (rich):
+- Install the required dependency:
 
 ```pip install rich```
 
-- Execute o jogo:
+- Run the game:
 
 ```python main.py```
 <br>
 
-### 📊 Cálculo de Pontuação
+### 📊 Score Calculation
 
 
-```( NÍVEL x 10 ) + ( QUANTIDADE DE BAUS * 5 )```
+```( LEVEL x 10 ) + ( CHESTS OPENED * 5 )```
 
-| Variável | Descrição | Multiplicador |
+| Variable | Description | Multiplier |
 | :--- | :--- | :--- |
-| `nível` | Nível da masmorra | x10 |
-| `quantidade de baús` | Total de baús coletados | x5 |
+| `level` | Dungeon level | x10 |
+| `chests opened` | Total of opened chests | x5 |
 
-## 📝 Licença
-Esse projeto é para fins acadêmicos, de estudo pessoal e livre para uso caso se interesse.
+## 📝 License
+This project was created for academic and personal learning purposes. Feel free to use and modify it.
 
-Para mais informações, vá para a aba MIT Licence.
+For more details, check the MIT License tab.
